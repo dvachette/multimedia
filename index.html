@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fond virtuel · R5.A.06</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Fond virtuel</h1>
+  <span class="sub">R5.A.06 · Programmation multimédia</span>
+  <a href="verifier.html" class="lien">Vérifier mes fonctions</a>
+  <a href="shaders.html" class="lien">Atelier shaders</a>
+  <span class="stats" id="stats">–</span>
+</header>
+
+<main>
+  <section id="scene">
+    <canvas id="sortie"></canvas>
+    <div id="inspecteur">Survolez l'image pour lire les pixels.</div>
+    <div id="messages"><div class="msg" id="demarrage">L'application n'a pas démarré.
+· Page ouverte par double-clic (file://) ? Ouvrez-la avec un serveur local : Live Server dans VS Code.
+· Déjà sur http://localhost ? Ouvrez la console (F12) : un de vos fichiers contient sans doute une erreur de syntaxe.</div></div>
+  </section>
+
+  <aside id="panneau">
+    <nav id="seances" aria-label="Séance affichée">
+      <button type="button" data-seance="1" title="S1 · Pixels et compression">S1</button>
+      <button type="button" data-seance="2" title="S2 · Couleur">S2</button>
+      <button type="button" data-seance="3" title="S3 · Filtres">S3</button>
+      <button type="button" data-seance="4" title="S4 · Détourage et composition">S4</button>
+      <button type="button" data-seance="5" title="S5 · Shaders">S5</button>
+      <button type="button" data-seance="6" title="S6 · Scène 3D">S6</button>
+      <button type="button" data-seance="7" title="S7 · TP noté" hidden>TP</button>
+      <button type="button" data-seance="tout" title="Toutes les commandes du module">Tout</button>
+    </nav>
+    <div class="info" id="horsSeance"></div>
+    <fieldset>
+      <legend>Source et vue</legend>
+      <label class="ligne2">Source
+        <select id="source" autocomplete="off">
+          <option value="mire">Mire de test</option>
+          <option value="vert">Personne sur fond vert (animée)</option>
+          <option value="piece">Personne dans une pièce (animée)</option>
+          <option value="image">Image…</option>
+          <option value="video">Vidéo…</option>
+          <option value="webcam">Webcam</option>
+        </select>
+      </label>
+      <label class="ligne2">Résolution
+        <select id="resolution">
+          <option value="480">480 × 270 (sujets)</option>
+          <option value="960">960 × 540 (plus lent)</option>
+          <option value="1280">1280 × 720 (très lent)</option>
+        </select>
+      </label>
+      <label class="ligne2">Afficher
+        <select id="vue">
+          <option value="resultat">Résultat</option>
+          <option value="source">Source</option>
+          <option data-s="2 3 4 7" value="masque">Masque</option>
+          <option data-s="1" value="diff">Différences JPEG</option>
+        </select>
+      </label>
+      <button id="reinitialiser" title="Remet tous les réglages par défaut (garde la source et le fond capturé)">Réinitialiser les réglages</button>
+      <input type="file" id="fichier" hidden>
+    </fieldset>
+
+    <fieldset class="s1">
+      <legend>S1 · Pixels et compression</legend>
+      <label class="ligne2" data-s="1 2">Filtre
+        <select id="filtre">
+          <option value="aucun">aucun</option>
+          <option data-s="1" value="negatif">négatif</option>
+          <option data-s="1 2" value="grisMoyenne">gris (moyenne)</option>
+          <option data-s="2" value="grisLuminance">gris (luminance, S2)</option>
+          <option data-s="1" value="seuil">seuil</option>
+          <option data-s="1" value="miroir">miroir</option>
+        </select>
+      </label>
+      <label data-s="1" class="ligne">Seuil <input type="range" id="seuilVal" min="0" max="255" value="128"><output></output></label>
+      <label data-s="1" class="ligne">Pixeliser <input type="range" id="pixel" min="1" max="32" value="1"><output></output></label>
+      <label data-s="1" class="ligne">Bits / canal <input type="range" id="bits" min="1" max="8" value="8"><output></output></label>
+      <label data-s="1" class="case"><input type="checkbox" id="tramage"> tramage de Floyd-Steinberg <em>bonus</em></label>
+      <label data-s="1" class="ligne">Qualité JPEG <input type="range" id="jpegQ" min="5" max="100" value="50"><output></output></label>
+      <button data-s="1" id="mesurerJpeg">Mesurer la compression</button>
+      <div data-s="1" class="info" id="jpegInfo"></div>
+    </fieldset>
+
+    <fieldset class="s2">
+      <legend>S2 · Couleur</legend>
+      <label class="ligne2" data-s="2 4">Éclairage
+        <select id="eclairage">
+          <option value="normal">normal</option>
+          <option data-s="2 4" value="sombre">pièce sombre</option>
+          <option data-s="2" value="voile">image voilée</option>
+          <option data-s="2 4" value="chaud">lampe chaude</option>
+          <option data-s="4" value="bruit">webcam bruitée</option>
+          <option data-s="4" value="sombreBruit">pièce sombre et bruitée</option>
+        </select>
+      </label>
+      <canvas data-s="2" id="histo" width="256" height="70"></canvas>
+      <label data-s="2" class="case"><input type="checkbox" id="balance"> balance des blancs <em>bonus</em></label>
+      <label data-s="2" class="case"><input type="checkbox" id="contraste"> étirer le contraste</label>
+      <label data-s="2" class="case"><input type="checkbox" id="egaliser"> égaliser l'histogramme <em>bonus</em></label>
+      <label data-s="2" class="case"><input type="checkbox" id="teinteOn"> garder une seule teinte</label>
+      <label data-s="2" class="ligne">Teinte <input type="range" id="teinte" min="0" max="359" value="20"><output></output></label>
+      <label data-s="2" class="ligne">Tolérance <input type="range" id="tolTeinte" min="5" max="90" value="25"><output></output></label>
+    </fieldset>
+
+    <fieldset class="s3">
+      <legend>S3 · Filtres</legend>
+      <label data-s="3" class="ligne">Bruit (%) <input type="range" id="bruit" min="0" max="50" value="0"><output></output></label>
+      <label class="ligne2" data-s="3">Filtre
+        <select id="conv">
+          <option value="aucun">aucun</option>
+          <option value="moyen">flou moyen</option>
+          <option value="gaussien">flou gaussien</option>
+          <option value="nettete">netteté</option>
+          <option value="sobel">contours (Sobel)</option>
+          <option value="median">médian</option>
+          <option value="moyenRapide">flou moyen rapide (bonus)</option>
+          <option value="bilateral">lissage de la peau (bonus)</option>
+          <option value="bd">effet bande dessinée (bonus)</option>
+        </select>
+      </label>
+      <label data-s="3" class="ligne">Rayon <input type="range" id="rayon" min="1" max="7" value="2"><output></output></label>
+      <label data-s="3" class="case"><input type="checkbox" id="separable"> filtre séparable</label>
+      <div data-s="3" class="info" id="convInfo"></div>
+    </fieldset>
+
+    <fieldset class="s4">
+      <legend>S4 · Détourage</legend>
+      <label class="ligne2" data-s="2 3 4 5 6 7">Masque
+        <select id="masque">
+          <option value="aucun">aucun</option>
+          <option data-s="2 3 4 5 6 7" value="vert">fond vert (S2)</option>
+          <option data-s="4 7" value="difference">différence avec le fond</option>
+          <option data-s="4" value="mouvement">mouvement (image précédente)</option>
+          <option data-s="4 7" value="ia">modèle d'IA</option>
+        </select>
+      </label>
+      <label class="ligne" data-s="2 3 4 5 6 7"><span id="tolLabel">Tolérance</span> <input type="range" id="tolerance" min="5" max="90" value="35"><output></output></label>
+      <label data-s="2 4" class="case"><input type="checkbox" id="teinteAuto"> teinte du fond automatique <em>bonus S2</em></label>
+      <div data-s="2 3 4 5 6 7" class="info" id="masqueInfo"></div>
+      <button data-s="4 7" id="capturer">Capturer le fond</button>
+      <label data-s="4" class="ligne">Nettoyage <input type="range" id="ouverture" min="0" max="4" value="0"><output></output></label>
+      <label data-s="4" class="ligne">Boucher les trous <input type="range" id="fermeture" min="0" max="6" value="0"><output></output></label>
+      <label data-s="4" class="case"><input type="checkbox" id="fondAdaptatif"> fond qui s'adapte <em>bonus</em></label>
+      <label data-s="4" class="case"><input type="checkbox" id="plusGrand"> garder la plus grande tache <em>bonus</em></label>
+      <label data-s="3 4 5 6 7" class="ligne">Bords doux <input type="range" id="adoucir" min="0" max="8" value="0"><output></output></label>
+    </fieldset>
+
+    <fieldset class="s5">
+      <legend>S5 · S6 · Décor</legend>
+      <label class="ligne2" data-s="2 3 4 5 6 7">Décor
+        <select id="decor" autocomplete="off">
+          <option value="source">aucun (image d'origine)</option>
+          <option data-s="2 3 4" value="couleur">couleur unie</option>
+          <option data-s="4" value="image">image…</option>
+          <option data-s="3 4" value="portrait">flou de la source (S3)</option>
+          <option data-s="5" value="ciel">ciel calculé (S5)</option>
+          <option data-s="6" value="scene3d">scène 3D (S6)</option>
+          <option data-s="7" value="tp" hidden>mon décor (TP)</option>
+        </select>
+      </label>
+      <label data-s="2 3 4" class="ligne2">Couleur <input type="color" id="couleur" value="#2d3a52"></label>
+      <button data-s="5 7" id="rechargerShader">Recharger le shader</button>
+      <input type="file" id="fichierDecor" accept="image/*" hidden>
+    </fieldset>
+
+    <fieldset class="tp" hidden>
+      <legend>S7 · TP noté</legend>
+      <label data-s="7" class="case"><input type="checkbox" id="tpSepia"> sépia</label>
+      <label data-s="7" class="case"><input type="checkbox" id="tpFlou"> flou de mouvement</label>
+      <label data-s="7" class="case"><input type="checkbox" id="tpContour"> contour de la personne</label>
+    </fieldset>
+
+    <fieldset class="todo">
+      <legend>Fonctions à coder</legend>
+      <ul id="aCoder"><li>aucune</li></ul>
+    </fieldset>
+  </aside>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

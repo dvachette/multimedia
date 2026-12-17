@@ -1,0 +1,9 @@
+{
+  // Réglages du dossier du module R5.A.06 : pas de code écrit à votre place.
+  // Le but des TD est de comprendre chaque ligne ; l'autocomplétion classique
+  // (noms de variables, de fonctions, de propriétés) reste active.
+  "github.copilot.enable": { "*": false },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "editor.inlineSuggest.enabled": false,
+  "chat.disableAIFeatures": true
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier shaders · R5.A.06</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #code { width: 100%; height: calc(100vh - 190px); min-height: 300px; font: 14px/1.5 Consolas, monospace; border: 1px solid var(--line); border-radius: 6px; padding: 10px; tab-size: 4; }
+  .barre { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  #toile { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; cursor: crosshair; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier shaders</h1>
+  <span class="sub">écrit comme sur ShaderToy, exécuté ici</span>
+  <a href="index.html" class="lien">Retour à l'appli</a>
+  <span class="stats" id="stats">–</span>
+</header>
+<main>
+  <section id="scene">
+    <canvas id="toile"></canvas>
+    <div class="barre">
+      <label>iChannel0
+        <select id="canal" autocomplete="off">
+          <option value="mire">Mire de test</option>
+          <option value="vert">Personne sur fond vert</option>
+          <option value="webcam">Webcam</option>
+        </select>
+      </label>
+    </div>
+    <div id="messages"></div>
+  </section>
+  <aside>
+    <div class="barre">
+      <select id="exemple">
+        <option value="shaders/exos/1_degrade.frag">1 · Dégradés</option>
+        <option value="shaders/exos/2_disque_souris.frag">2 · Disque et souris</option>
+        <option value="shaders/exos/3_loupe.frag">3 · Loupe</option>
+        <option value="shaders/ciel.frag">Le ciel du fond virtuel</option>
+      </select>
+      <button id="compiler">Compiler (Ctrl+Entrée)</button>
+      <button id="recharger" title="Relit le fichier .frag, par exemple après l’avoir modifié dans votre éditeur">Recharger le fichier</button>
+    </div>
+    <textarea id="code" spellcheck="false"></textarea>
+  </aside>
+</main>
+<script type="module" src="js/atelier.js"></script>
+</body>
+</html>

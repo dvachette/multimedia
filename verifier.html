@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier mes fonctions · R5.A.06</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { display: block; }
+  .page { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--slate); color: #fff; }
+  td:nth-child(4), td:nth-child(5) { font-family: Consolas, monospace; }
+  tr.ok td:nth-child(3) { color: var(--teal); font-weight: 700; }
+  tr.ko td:nth-child(3) { color: var(--orange); font-weight: 700; }
+  tr.todo { color: var(--soft); }
+  #bilan { font-weight: 700; margin: 12px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vérifier mes fonctions</h1>
+  <span class="sub">rechargez la page après chaque modification</span>
+  <a href="index.html" class="lien">Retour à l'appli</a>
+</header>
+<div class="page">
+  <p id="bilan">La vérification n’a pas démarré : un de vos fichiers js/s1_… à s4_… contient sans doute une erreur de syntaxe (ouvrez la console, F12).</p>
+  <table>
+    <thead><tr><th>Séance</th><th>Test</th><th>État</th><th>Obtenu</th><th>Attendu</th></tr></thead>
+    <tbody id="resultats"></tbody>
+  </table>
+</div>
+<script type="module" src="js/verifier.js"></script>
+</body>
+</html>
