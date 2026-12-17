@@ -5,5 +5,7 @@
   "github.copilot.enable": { "*": false },
   "github.copilot.nextEditSuggestions.enabled": false,
   "editor.inlineSuggest.enabled": false,
-  "chat.disableAIFeatures": true
+  "chat.disableAIFeatures": true,
+  // TypeScript : seul le JS compilé (js/) doit déclencher le rechargement
+  "liveServer.settings.ignoreFiles": [".vscode/**", "src/**", "node_modules/**", "**/*.map"]
 }
