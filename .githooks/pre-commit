@@ -1,0 +1,17 @@
+#!/bin/sh
+# Rebuild src/ and refuse the commit if the compiled js/ files are out of date.
+set -e
+
+npm run --silent build || {
+  echo "pre-commit: TypeScript build failed, commit aborted." >&2
+  exit 1
+}
+
+generated=$(for f in src/*.ts; do b=$(basename "$f" .ts); echo "js/$b.js"; done)
+
+if ! git diff --quiet -- $generated; then
+  echo "pre-commit: compiled files in js/ were out of date and have been rebuilt:" >&2
+  git diff --name-only -- $generated >&2
+  echo "Review them, 'git add' them, then commit again." >&2
+  exit 1
+fi
