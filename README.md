@@ -17,7 +17,10 @@ npm install
 npm run build       # compile src/ vers js/ une fois
 npm run dev         # recompile à chaque modification
 npm run typecheck   # vérifie les types sans compiler
+npm test            # lance verifier.js dans Node, échoue si un test est en échec
 ```
+
+`npm run build` lance aussi les tests de `verifier.js` à la fin (rapport seul, le build n'échoue pas). Les tests « à coder » ne comptent jamais comme des échecs.
 
 `npm install` active un hook `pre-commit` (`.githooks/`) : il recompile et refuse le commit si le build échoue ou si les `.js` générés ne sont pas à jour dans l'index.
 

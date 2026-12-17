@@ -5,6 +5,8 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "build": "tsc",
+    "postbuild": "node scripts/verifier-node.mjs",
+    "test": "node scripts/verifier-node.mjs --strict",
     "dev": "tsc --watch --preserveWatchOutput",
     "watch": "npm run dev",
     "typecheck": "tsc --noEmit"
